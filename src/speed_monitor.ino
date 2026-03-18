@@ -37,7 +37,8 @@ void setup() {
 
 // this loop will run repeatedly forever whenever the board is powered on.
 // TODO: Currently, if the program gets stuck in the loop for some reason,
-// it will remain stuck forever. We need to add a "watchdog" timer to prevent this.
+// it will remain stuck forever. We need to add a "watchdog" timer to prevent this
+// which I will explain later.
 void loop() {
     // the data received from the GPS module is in the form of
     // NMEA-0183 Sentences for GPS Receivers. You can see how these sentences look
