@@ -66,7 +66,7 @@ void loop() {
             Serial.print(speed);
             Serial.println();
             
-            // TODO: Logic to notify driver & admin goes HERE -- Leamore & Vina will do this part :)
+            // TODO: Logic to notify driver & admin goes HERE -- Leamor & Vina will do this part :)
 
         }
     }
