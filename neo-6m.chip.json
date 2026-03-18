@@ -1,0 +1,11 @@
+{
+  "name": "neo-6m",
+  "author": "Muhammad Zidane Hasan",
+  "pins": [
+    "VCC",
+    "GND",
+    "RX",
+    "TX"
+  ],
+  "controls": []
+}

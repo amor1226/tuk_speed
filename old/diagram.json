@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Muhammad Zidane Hasan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": -91.16, "attrs": {} },
+    { "type": "chip-neo-6m", "id": "chip1", "top": 200, "left": 62.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "chip1:VCC", "esp:3V3", "red", [ "h-19.2", "v76.8", "h-163.2", "v-48" ] ],
+    [ "chip1:GND", "esp:GND.2", "black", [ "h-28.8", "v-144" ] ],
+    [ "chip1:Tx", "esp:RX", "green", [ "h1.81", "v-105.6" ] ],
+    [ "chip1:Rx", "esp:TX", "cyan", [ "v0", "h30.61", "v-86.4" ] ],
+    [ "chip1:TX", "esp:RX", "cyan", [ "h11.41", "v-67.2" ] ],
+    [ "esp:TX", "chip1:RX", "purple", [ "h192", "v115.2" ] ]
+  ],
+  "dependencies": {}
+}
