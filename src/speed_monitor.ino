@@ -38,35 +38,35 @@ void setup() {
 // TODO: Currently, if the program gets stuck in the loop for some reason,
 // it will remain stuck forever. We need to add a "watchdog" timer to prevent this.
 void loop() {
-    // this while loop checks if there are bytes available to consume
-    // in the gpsSerial buffer. It will keep iterating until all are read().
-    while (gpsSerial.available()) {
-        // reads and consumes an individual character from the buffer/data stream
-        // provided by the GPS module
-        char c = gpsSerial.read();
-        // We then feed each read character into TinyGPSPluse. 
-        // TinyGPSPlus builds up the NMEA sentence internally character by character,
-        // and once it receives a complete sentence it parses it 
-        // this allows us to easily extract the speed, coordinates etc. so they become 
-        // available through methods like gps.speed.kmph(), gps.location.lat() etc. which
-        // we will use below.
-        gps.encode(c);
-    }
+    // the data received from the GPS module is in the form of
+    // NMEA-0183 Sentences for GPS Receivers. You can see how these sentences look
+    // and what the contain here: https://w3.cs.jmu.edu/bernstdh/web/common/help/nmea-sentences.php
 
-    if (gps.speed.isUpdated()) {
+    // so here we are extracting the NMEA sentence from the gps data stream
+    String sentence = gpsSerial.readStringUntil('\n');
+
+    // we only care about the GPRMC sentences because those are the ones that
+    // contain the speed data. Check the documentation in the link above.
+    if (sentence.startsWith("$GPRMC")) {
+        Serial.println(sentence);
+        // we can only encode it into the gps library one character
+        // at a time. Not the full sentence all at once.. So we have to
+        // loop through the characters of the sentence and encode them individually.
+        for (int i = 0; i < sentence.length(); i++) {
+            gps.encode(sentence[i]);
+        }
+
+        // we then extract the speed from the encoded sentence in kmph (it is originally in knots per hour)
         float speed = gps.speed.kmph();
-        Serial.print("Speed: ");
-        Serial.print(speed);
-        Serial.println(" km/h");
-
+        // then we check if it exceeds our defined speed limit, and if it does
+        // we need to notify the driver & the admin.
         if (speed > SPEED_LIMIT_KMH) {
-            Serial.print("SPEED EXCEEDED: ");
+            Serial.print("SPEED LIMIT EXCEEDED!:");
             Serial.print(speed);
-            Serial.print(" km/h at (");
-            Serial.print(gps.location.lat(), 6);
-            Serial.print(", ");
-            Serial.print(gps.location.lng(), 6);
-            Serial.println(")");
+            Serial.println();
+            
+            // TODO: Logic to notify driver & admin goes HERE -- Leamore & Vina will do this part :)
+
         }
     }
 }
