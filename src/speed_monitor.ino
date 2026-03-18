@@ -16,7 +16,8 @@
 #define GPS_BAUD 9600
 
 // This library just makes it easy to parse the data stream coming from
-// the physical hardware GPS module (NEO 6M GPS Module)
+// the physical hardware GPS module (NEO 6M GPS Module).
+// Documentation: https://docs.arduino.cc/libraries/tinygpsplus/
 TinyGPSPlus gps;
 
 // This is the physical gps module hardware connection to our board (ESP32 Development Board). 
